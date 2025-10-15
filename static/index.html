@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge-Base Search Engine</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-search"></i> Knowledge-Base Search Engine</h1>
+            <p>Upload documents and ask questions to get AI-powered answers</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <h2><i class="fas fa-upload"></i> Upload Documents</h2>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag and drop PDF or TXT files here, or click to browse</p>
+                        <button type="button" class="btn btn-secondary" onclick="document.getElementById('fileInput').click()">
+                            Choose Files
+                        </button>
+                    </div>
+                    <input type="file" id="fileInput" multiple accept=".pdf,.txt" style="display: none;">
+                </div>
+                
+                <div class="upload-controls">
+                    <div class="form-group">
+                        <label for="chunkSize">Chunk Size:</label>
+                        <input type="number" id="chunkSize" value="500" min="100" max="2000">
+                        <small>Number of tokens per chunk</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="chunkOverlap">Chunk Overlap:</label>
+                        <input type="number" id="chunkOverlap" value="50" min="0" max="500">
+                        <small>Overlap between chunks</small>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="uploadBtn" onclick="uploadDocuments()">
+                        <i class="fas fa-upload"></i> Upload Documents
+                    </button>
+                </div>
+
+                <div id="uploadResults" class="results"></div>
+            </section>
+
+            <!-- Query Section -->
+            <section class="query-section">
+                <h2><i class="fas fa-question-circle"></i> Ask Questions</h2>
+                <div class="query-form">
+                    <div class="form-group">
+                        <label for="question">Your Question:</label>
+                        <textarea id="question" placeholder="Ask anything about your uploaded documents..." rows="4"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="topK">Number of Sources:</label>
+                        <input type="number" id="topK" value="5" min="1" max="20">
+                        <small>How many document chunks to retrieve</small>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="queryBtn" onclick="askQuestion()">
+                        <i class="fas fa-search"></i> Ask Question
+                    </button>
+                </div>
+
+                <div id="queryResults" class="results"></div>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="stats-section">
+                <h2><i class="fas fa-chart-bar"></i> Knowledge Base Statistics</h2>
+                <button type="button" class="btn btn-secondary" onclick="loadStats()">
+                    <i class="fas fa-refresh"></i> Refresh Stats
+                </button>
+                <div id="statsResults" class="results"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Knowledge-Base Search Engine. Built with FastAPI and RAG.</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
